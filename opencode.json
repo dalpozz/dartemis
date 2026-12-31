@@ -15,7 +15,8 @@
           "limit": {
             "context": 16384,
             "output": 4096
-          },
+          }
+        },
         "qwen3.5:4b": {
           "name": "Qwen 3.5 4b",
           "tool_call": true,
