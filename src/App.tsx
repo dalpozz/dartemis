@@ -162,10 +162,6 @@ export default function App() {
             <p className="kicker">{t.galleryKicker}</p>
             <h2>{t.galleryTitle}</h2>
           </div>
-          <figure className="shot">
-            <img src={PHOTOS.garden.src} alt={t.gallery.garden[0]} />
-            <figcaption>{t.gallery.garden[1]}</figcaption>
-          </figure>
           <figure className="shot wide">
             <img src={PHOTOS.terraceView.src} alt={t.gallery.terraceView[0]} />
             <figcaption>{t.gallery.terraceView[1]}</figcaption>
@@ -177,6 +173,10 @@ export default function App() {
           <figure className="shot">
             <img src={PHOTOS.diningRoom.src} alt={t.gallery.diningRoom[0]} />
             <figcaption>{t.gallery.diningRoom[1]}</figcaption>
+          </figure>
+          <figure className="shot">
+            <img src={PHOTOS.garden.src} alt={t.gallery.garden[0]} />
+            <figcaption>{t.gallery.garden[1]}</figcaption>
           </figure>
           <figure className="shot">
             <img src={PHOTOS.bathroom.src} alt={t.gallery.bathroom[0]} />
