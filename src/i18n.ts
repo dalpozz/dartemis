@@ -68,6 +68,8 @@ export const copy = {
     onRequest: "On request",
     included: [
       "Kitchen, washer, and linens",
+      "Daily cleaning",
+      "Buffet breakfast",
       "Air conditioning and wifi",
       "Parking at the villa",
       "Garden, verandas, and barbecue area",
@@ -171,6 +173,8 @@ export const copy = {
     onRequest: "Su richiesta",
     included: [
       "Cucina, lavatrice e biancheria",
+      "Pulizia giornaliera",
+      "Colazione a buffet",
       "Aria condizionata e Wi-Fi",
       "Parcheggio in villa",
       "Giardino, verande e area barbecue",
