@@ -208,6 +208,19 @@ h3 {
   max-width: 46rem;
 }
 
+.hero-announcement {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(247, 243, 236, 0.7);
+  border-radius: 999px;
+  color: var(--white);
+  background: rgba(14, 36, 41, 0.22);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .eyebrow,
 .kicker {
   margin: 0 0 0.8rem;

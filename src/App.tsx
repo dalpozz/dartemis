@@ -100,6 +100,7 @@ export default function App() {
           <img src={PHOTOS.hero.src} alt={t.heroAlt} />
           <div className="hero-shade" />
           <div className="hero-copy">
+            <p className="hero-announcement">{t.announcement}</p>
             <p className="eyebrow">{language === "en" ? HOUSE.place : "Fontane Bianche, Sicilia"}</p>
             <h1>
               {t.heroTitle}
@@ -161,6 +162,14 @@ export default function App() {
             <p className="kicker">{t.galleryKicker}</p>
             <h2>{t.galleryTitle}</h2>
           </div>
+          <figure className="shot">
+            <img src={PHOTOS.terraceView.src} alt={t.gallery.terraceView[0]} />
+            <figcaption>{t.gallery.terraceView[1]}</figcaption>
+          </figure>
+          <figure className="shot">
+            <img src={PHOTOS.garden.src} alt={t.gallery.garden[0]} />
+            <figcaption>{t.gallery.garden[1]}</figcaption>
+          </figure>
           <figure className="shot wide">
             <img src={PHOTOS.livingRoom.src} alt={t.gallery.livingRoom[0]} />
             <figcaption>{t.gallery.livingRoom[1]}</figcaption>
@@ -169,15 +178,7 @@ export default function App() {
             <img src={PHOTOS.diningRoom.src} alt={t.gallery.diningRoom[0]} />
             <figcaption>{t.gallery.diningRoom[1]}</figcaption>
           </figure>
-          <figure className="shot">
-            <img src={PHOTOS.garden.src} alt={t.gallery.garden[0]} />
-            <figcaption>{t.gallery.garden[1]}</figcaption>
-          </figure>
-          <figure className="shot">
-            <img src={PHOTOS.terraceView.src} alt={t.gallery.terraceView[0]} />
-            <figcaption>{t.gallery.terraceView[1]}</figcaption>
-          </figure>
-          <figure className="shot wide water">
+          <figure className="shot water">
             <img src={PHOTOS.water.src} alt={t.gallery.water[0]} />
             <figcaption>{t.gallery.water[1]}</figcaption>
           </figure>
