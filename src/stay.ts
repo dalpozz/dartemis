@@ -38,6 +38,11 @@ export const PHOTOS = {
     alt: "Dining room render with a breakfast buffet and tables",
     caption: "Dining room render",
   },
+  bathroom: {
+    src: "/bathroom-render.jpeg",
+    alt: "Bathroom render with a freestanding bath and sea view",
+    caption: "Bathroom render",
+  },
   garden: {
     src: "/villa-garden.jpg",
     alt: "Villa garden with a central pine tree and stone paths",

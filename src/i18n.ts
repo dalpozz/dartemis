@@ -51,6 +51,7 @@ export const copy = {
     gallery: {
       livingRoom: ["Living room render with a fireplace and pale sofas", "Living room render"],
       diningRoom: ["Dining room render with a breakfast buffet and tables", "Dining room render"],
+      bathroom: ["Bathroom render with a freestanding bath and sea view", "Bathroom render"],
       garden: ["Villa garden with a central pine tree and stone paths", "The garden"],
       terraceView: ["Sea view over the rooftops from the terrace", "The view from the terrace"],
       water: ["Calm sea under a pale sky", "West light on the water"],
@@ -159,6 +160,7 @@ export const copy = {
     gallery: {
       livingRoom: ["Render del soggiorno con camino e divani chiari", "Render del soggiorno"],
       diningRoom: ["Render della sala da pranzo con buffet e tavoli", "Render della sala da pranzo"],
+      bathroom: ["Render del bagno con vasca freestanding e vista mare", "Render del bagno"],
       garden: ["Giardino della villa con un pino al centro e vialetti in pietra", "Il giardino"],
       terraceView: ["Vista sul mare e sui tetti dalla terrazza", "La vista dalla terrazza"],
       water: ["Mare calmo sotto un cielo chiaro", "La luce del pomeriggio sul mare"],
