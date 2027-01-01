@@ -1,9 +1,15 @@
-export const HOST_EMAIL = "villa.dartemis@gmail.com";
+export function hostEmail(): string {
+  const characters = new Uint8Array([
+    118, 105, 108, 108, 97, 46, 100, 97, 114, 116, 101, 109, 105, 115, 64, 103, 109, 97, 105, 108,
+    46, 99, 111, 109,
+  ]);
+  return new TextDecoder().decode(characters);
+}
 
 export const HOUSE = {
-  name: "Dartemis",
+  name: "Villa Dartemis",
   place: "Fontane Bianche, Sicily",
-  sleeps: 12,
+  sleeps: 15,
   rooms: 6,
 };
 
@@ -22,10 +28,15 @@ export const PHOTOS = {
     alt: "Pale sand meeting clear shallow sea",
     caption: "The beach in front of town",
   },
-  terrace: {
-    src: img("photo-1600210492486-724fe5c67fb0", 1600),
-    alt: "Sunlit living room opening toward a terrace",
-    caption: "The long room, open to the terrace",
+  livingRoom: {
+    src: "/living-room-render.jpeg",
+    alt: "Living room render with a fireplace and pale sofas",
+    caption: "Living room render",
+  },
+  diningRoom: {
+    src: "/dining-room-render.jpeg",
+    alt: "Dining room render with a breakfast buffet and tables",
+    caption: "Dining room render",
   },
   bedroom: {
     src: img("photo-1616594039964-ae9021a400a0", 1400),
@@ -48,21 +59,6 @@ export const PHOTOS = {
     caption: "The coast south of Siracusa",
   },
 } satisfies Record<string, Photo>;
-
-export const ROOMS = [
-  {
-    name: "Six rooms",
-    detail: "The whole villa is one booking. Enough room for a family, or two or three households sharing the week.",
-  },
-  {
-    name: "The beach",
-    detail: "Fontane Bianche is a long beach of pale sand and shallow water, on the coast south of Siracusa.",
-  },
-  {
-    name: "Siracusa",
-    detail: "Ortigia, the island old town, is about twenty minutes by car. Catania airport is roughly an hour.",
-  },
-];
 
 export const SEASONS = [
   { when: "July and August", months: [7, 8], rate: "€6,800", minimum: 7, note: "7-night minimum" },

@@ -90,10 +90,22 @@ h3 {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   font-family: var(--serif);
   font-size: 1.35rem;
   letter-spacing: -0.03em;
   text-decoration: none;
+}
+
+.brand-mark {
+  display: block;
+  width: 2.7rem;
+  height: 2.7rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .desktop-nav {
@@ -117,6 +129,34 @@ h3 {
 .menu {
   display: none;
   font-size: 0.95rem;
+}
+
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.language-switch button {
+  padding: 0.35rem 0.45rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.language-switch button[aria-pressed="true"] {
+  border-color: currentColor;
+  opacity: 1;
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
 }
 
 .mobile-nav {
@@ -273,6 +313,60 @@ h3 {
 .rooms p {
   margin: 0;
   color: var(--muted);
+}
+
+.nearby {
+  padding: clamp(4rem, 9vw, 7rem) var(--pad);
+  max-width: calc(var(--content) + var(--pad) * 2);
+  margin: 0 auto;
+}
+
+.nearby-head {
+  max-width: 38rem;
+  margin-bottom: 2rem;
+}
+
+.nearby h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+.nearby-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nearby-list li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--white);
+}
+
+.nearby-icon {
+  font-size: 1.5rem;
+}
+
+.nearby-list strong {
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 560;
+}
+
+.nearby-distance {
+  color: var(--sea);
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.nearby-time {
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .gallery {
@@ -534,8 +628,12 @@ footer {
   border-top: 1px solid var(--line);
 }
 
-footer .brand {
-  margin: 0 0 0.3rem;
+.footer-logo {
+  display: block;
+  width: 9rem;
+  height: 9rem;
+  object-fit: contain;
+  margin: 0 0 0.5rem;
 }
 
 footer p {
@@ -578,6 +676,15 @@ footer a {
 
   .gallery {
     grid-template-columns: 1fr;
+  }
+
+  .nearby-list li {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    padding: 1rem;
+  }
+
+  .nearby-time {
+    grid-column: 2 / -1;
   }
 
   .shot img,

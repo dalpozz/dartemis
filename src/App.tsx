@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import Inquiry from "./Inquiry";
-import { HOUSE, PHOTOS, ROOMS, SEASONS } from "./stay";
+import { copy, type Language } from "./i18n";
+import { HOUSE, PHOTOS, SEASONS } from "./stay";
 
-const LINKS = [
-  { href: "#house", label: "The villa" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#stay", label: "Stay" },
-  { href: "#inquire", label: "Inquire" },
-];
+const SECTION_HREFS = ["#house", "#nearby", "#gallery", "#stay", "#inquire"];
 
 export default function App() {
+  const [language, setLanguage] = useState<Language>(() => {
+    const saved = window.localStorage.getItem("villa-dartemis-language");
+    return saved === "it" ? "it" : "en";
+  });
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const t = copy[language];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -27,19 +28,52 @@ export default function App() {
     };
   }, [open]);
 
+  useEffect(() => {
+    window.localStorage.setItem("villa-dartemis-language", language);
+    document.documentElement.lang = language;
+    document.title = t.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t.description);
+  }, [language, t.description, t.title]);
+
+  function changeLanguage(next: Language) {
+    setLanguage(next);
+    setOpen(false);
+  }
+
   return (
     <>
       <header className={scrolled || open ? "top is-solid" : "top"}>
         <a className="brand" href="#top">
+          <img className="brand-mark" src="/logo_dartemis-mark.jpeg" alt="" />
           {HOUSE.name}
         </a>
-        <nav className="desktop-nav" aria-label="Sections">
-          {LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
+        <nav className="desktop-nav" aria-label={t.sectionsLabel}>
+          {t.nav.map((label, index) => (
+            <a key={label} href={SECTION_HREFS[index]}>
+              {label}
             </a>
           ))}
         </nav>
+        <div className="language-switch" role="group" aria-label={t.languageLabel}>
+          <button
+            type="button"
+            lang="en"
+            aria-label="English"
+            aria-pressed={language === "en"}
+            onClick={() => changeLanguage("en")}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            lang="it"
+            aria-label="Italiano"
+            aria-pressed={language === "it"}
+            onClick={() => changeLanguage("it")}
+          >
+            IT
+          </button>
+        </div>
         <button
           className="menu"
           type="button"
@@ -47,15 +81,15 @@ export default function App() {
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? t.close : t.menu}
         </button>
       </header>
 
       {open ? (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Sections">
-          {LINKS.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
+        <nav id="mobile-nav" className="mobile-nav" aria-label={t.sectionsLabel}>
+          {t.nav.map((label, index) => (
+            <a key={label} href={SECTION_HREFS[index]} onClick={() => setOpen(false)}>
+              {label}
             </a>
           ))}
         </nav>
@@ -63,61 +97,40 @@ export default function App() {
 
       <main id="top">
         <section className="hero">
-          <img src={PHOTOS.hero.src} alt={PHOTOS.hero.alt} />
+          <img src={PHOTOS.hero.src} alt={t.heroAlt} />
           <div className="hero-shade" />
           <div className="hero-copy">
-            <p className="eyebrow">{HOUSE.place}</p>
+            <p className="eyebrow">{language === "en" ? HOUSE.place : "Fontane Bianche, Sicilia"}</p>
             <h1>
-              Six rooms
-              <span> by the beach.</span>
+              {t.heroTitle}
+              <span>{t.heroTitleSecond}</span>
             </h1>
-            <p className="lede">
-              A villa in Fontane Bianche, for one group of up to {HOUSE.sleeps}. Sand and shallow
-              water in front of town, Siracusa a short drive north.
-            </p>
+            <p className="lede">{t.hero}</p>
           </div>
         </section>
 
         <section id="house" className="house">
           <div>
-            <p className="kicker">The villa</p>
-            <h2>Six rooms, one house, the beach at the end of the day.</h2>
+            <p className="kicker">{t.houseKicker}</p>
+            <h2>{t.houseTitle}</h2>
           </div>
           <div className="house-body">
-            <p>
-              Dartemis is a villa in Fontane Bianche, the sandy shore south of Siracusa. You take
-              the whole place: six rooms, so a family can spread out or a few households can share
-              the week. Days here belong to the beach. The water stays shallow well out from the
-              sand, which is why people come back with children.
-            </p>
-            <p>
-              Before its renovation, the villa was known as Villa Vega. Its garden, framed by
-              traditional dry-stone walls, and its barbecue area make room for slow evenings
-              outside; the verandas bring the sea air into the day.
-            </p>
-            <p>
-              The villa is reserved for one group at a time. Children are welcome. Ask first if you
-              want to bring a dog. We do not take parties, and smoking stays outside.
-            </p>
+            {t.houseParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
             <ul className="counts">
-              <li>
-                <strong>{HOUSE.rooms}</strong>
-                <span>rooms</span>
-              </li>
-              <li>
-                <strong>{HOUSE.sleeps}</strong>
-                <span>guests</span>
-              </li>
-              <li>
-                <strong>20</strong>
-                <span>min to Siracusa</span>
-              </li>
+              {[HOUSE.rooms, HOUSE.sleeps, 20].map((count, index) => (
+                <li key={t.counts[index]}>
+                  <strong>{count}</strong>
+                  <span>{t.counts[index]}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
 
         <section className="rooms">
-          {ROOMS.map((room, index) => (
+          {t.rooms.map((room, index) => (
             <article key={room.name}>
               <p className="index">0{index + 1}</p>
               <h3>{room.name}</h3>
@@ -126,87 +139,100 @@ export default function App() {
           ))}
         </section>
 
+        <section id="nearby" className="nearby">
+          <div className="nearby-head">
+            <p className="kicker">{t.nearbyKicker}</p>
+            <h2>{t.nearbyTitle}</h2>
+          </div>
+          <ul className="nearby-list">
+            {t.nearby.map((place) => (
+              <li key={place.name}>
+                <span className="nearby-icon" aria-hidden="true">{place.icon}</span>
+                <strong>{place.name}</strong>
+                <span className="nearby-distance">{place.distance}</span>
+                <span className="nearby-time">{place.time}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="gallery" className="gallery">
           <div className="gallery-head">
-            <p className="kicker">Gallery</p>
-            <h2>Light rooms, and the color of the water.</h2>
+            <p className="kicker">{t.galleryKicker}</p>
+            <h2>{t.galleryTitle}</h2>
           </div>
           <figure className="shot wide">
-            <img src={PHOTOS.terrace.src} alt={PHOTOS.terrace.alt} />
-            <figcaption>{PHOTOS.terrace.caption}</figcaption>
+            <img src={PHOTOS.livingRoom.src} alt={t.gallery.livingRoom[0]} />
+            <figcaption>{t.gallery.livingRoom[1]}</figcaption>
           </figure>
           <figure className="shot">
-            <img src={PHOTOS.bedroom.src} alt={PHOTOS.bedroom.alt} />
-            <figcaption>{PHOTOS.bedroom.caption}</figcaption>
+            <img src={PHOTOS.bedroom.src} alt={t.gallery.bedroom[0]} />
+            <figcaption>{t.gallery.bedroom[1]}</figcaption>
           </figure>
           <figure className="shot">
-            <img src={PHOTOS.kitchen.src} alt={PHOTOS.kitchen.alt} />
-            <figcaption>{PHOTOS.kitchen.caption}</figcaption>
+            <img src={PHOTOS.kitchen.src} alt={t.gallery.kitchen[0]} />
+            <figcaption>{t.gallery.kitchen[1]}</figcaption>
+          </figure>
+          <figure className="shot">
+            <img src={PHOTOS.diningRoom.src} alt={t.gallery.diningRoom[0]} />
+            <figcaption>{t.gallery.diningRoom[1]}</figcaption>
           </figure>
           <figure className="shot wide water">
-            <img src={PHOTOS.water.src} alt={PHOTOS.water.alt} />
-            <figcaption>{PHOTOS.water.caption}</figcaption>
+            <img src={PHOTOS.water.src} alt={t.gallery.water[0]} />
+            <figcaption>{t.gallery.water[1]}</figcaption>
           </figure>
         </section>
 
         <section id="stay" className="stay">
           <div className="stay-intro">
-            <p className="kicker">The stay</p>
-            <h2>A guide to the year, not a checkout.</h2>
-            <p>
-              Summer books by the week. The rest of the year can be shorter. The final price comes
-              back with your inquiry, once we know the house is free.
-            </p>
+            <p className="kicker">{t.stayKicker}</p>
+            <h2>{t.stayTitle}</h2>
+            <p>{t.stayIntro}</p>
           </div>
           <table>
-            <caption className="sr-only">Guide rates by season</caption>
+            <caption className="sr-only">{t.table[0]}</caption>
             <thead>
               <tr>
-                <th scope="col">Season</th>
-                <th scope="col">From</th>
-                <th scope="col">Stay</th>
+                <th scope="col">{t.table[1]}</th>
+                <th scope="col">{t.table[2]}</th>
+                <th scope="col">{t.table[3]}</th>
               </tr>
             </thead>
             <tbody>
-              {SEASONS.map((season) => (
+              {SEASONS.map((season, index) => (
                 <tr key={season.when}>
-                  <th scope="row">{season.when}</th>
-                  <td>{season.rate}</td>
-                  <td>{season.note}</td>
+                  <th scope="row">{t.seasons[index][0]}</th>
+                  <td>{season.rate === "On request" ? t.onRequest : season.rate}</td>
+                  <td>{t.seasons[index][1]}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <ul className="included">
-            <li>Kitchen, washer, and linens</li>
-            <li>Air conditioning and wifi</li>
-            <li>Parking at the villa</li>
-            <li>Garden, verandas, and barbecue area</li>
-            <li>Fontane Bianche beach, in town</li>
+            {t.included.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </section>
 
         <figure className="break">
-          <img src={PHOTOS.coast.src} alt={PHOTOS.coast.alt} />
-          <figcaption>{PHOTOS.coast.caption}. Ortigia is about twenty minutes by car.</figcaption>
+          <img src={PHOTOS.coast.src} alt={t.gallery.coast[0]} />
+          <figcaption>{t.gallery.coast[1]}. {t.coastCaptionSuffix}</figcaption>
         </figure>
 
-        <Inquiry />
+        <Inquiry language={language} />
       </main>
 
       <footer>
-        <p className="brand">{HOUSE.name}</p>
+        <img className="footer-logo" src="/logo_dartemis.jpeg" alt={`${HOUSE.name} logo`} />
         <p>
-          {HOUSE.place}
+          {language === "en" ? HOUSE.place : "Fontane Bianche, Sicilia"}
           <span aria-hidden="true"> · </span>
           <a href="https://maps.google.com/?q=Fontane+Bianche+Siracusa" rel="noreferrer">
-            Map
+            {t.footerMap}
           </a>
         </p>
-        <p className="sample">
-          Photographs and weekly rates are stand-ins. The six-room villa in Fontane Bianche is the
-          real brief — send the details you want changed.
-        </p>
+        <p className="sample">{t.footerNote}</p>
       </footer>
     </>
   );
