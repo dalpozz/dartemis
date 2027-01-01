@@ -233,6 +233,11 @@ export default function App() {
             {t.footerMap}
           </a>
         </p>
+        <nav className="social-links" aria-label={t.socialLabel}>
+          <span>{t.followUs}</span>
+          <a href="https://www.instagram.com/villa.dartemis/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61597298916810" target="_blank" rel="noreferrer">Facebook</a>
+        </nav>
         <p className="sample">{t.footerNote}</p>
       </footer>
     </>

@@ -105,6 +105,8 @@ export const copy = {
     mailLabels: ["Name", "Email", "Arrival", "Departure", "Nights", "Guests", "Guide rate"],
     noNote: "(No note added.)",
     footerMap: "Map",
+    socialLabel: "Social profiles",
+    followUs: "Follow us",
     footerNote: "Photographs and weekly rates are stand-ins. The six-room villa in Fontane Bianche is the real brief — send the details you want changed.",
   },
   it: {
@@ -211,6 +213,8 @@ export const copy = {
     mailLabels: ["Nome", "Email", "Arrivo", "Partenza", "Notti", "Ospiti", "Tariffa indicativa"],
     noNote: "(Nessun messaggio aggiunto.)",
     footerMap: "Mappa",
+    socialLabel: "Profili social",
+    followUs: "Seguici",
     footerNote: "Le fotografie e le tariffe settimanali sono provvisorie. Il progetto riguarda una villa con sei camere a Fontane Bianche: inviaci i dettagli che desideri modificare.",
   },
 } as const;
