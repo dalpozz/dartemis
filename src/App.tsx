@@ -166,7 +166,7 @@ export default function App() {
             <img src={PHOTOS.garden.src} alt={t.gallery.garden[0]} />
             <figcaption>{t.gallery.garden[1]}</figcaption>
           </figure>
-          <figure className="shot">
+          <figure className="shot wide">
             <img src={PHOTOS.terraceView.src} alt={t.gallery.terraceView[0]} />
             <figcaption>{t.gallery.terraceView[1]}</figcaption>
           </figure>
