@@ -38,15 +38,15 @@ export const PHOTOS = {
     alt: "Dining room render with a breakfast buffet and tables",
     caption: "Dining room render",
   },
-  bedroom: {
-    src: img("photo-1616594039964-ae9021a400a0", 1400),
-    alt: "Quiet bedroom with linen bedding and morning light",
-    caption: "One of the six rooms",
+  garden: {
+    src: "/villa-garden.jpg",
+    alt: "Villa garden with a central pine tree and stone paths",
+    caption: "The garden",
   },
-  kitchen: {
-    src: img("photo-1556912172-45b7abe8b7e1", 1400),
-    alt: "A simple kitchen with a wooden table",
-    caption: "Kitchen for long lunches",
+  terraceView: {
+    src: "/terrace-view.jpg",
+    alt: "Sea view over the rooftops from the terrace",
+    caption: "The view from the terrace",
   },
   water: {
     src: img("photo-1500375592092-40eb2168fd21", 1400),

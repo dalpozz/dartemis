@@ -166,16 +166,16 @@ export default function App() {
             <figcaption>{t.gallery.livingRoom[1]}</figcaption>
           </figure>
           <figure className="shot">
-            <img src={PHOTOS.bedroom.src} alt={t.gallery.bedroom[0]} />
-            <figcaption>{t.gallery.bedroom[1]}</figcaption>
-          </figure>
-          <figure className="shot">
-            <img src={PHOTOS.kitchen.src} alt={t.gallery.kitchen[0]} />
-            <figcaption>{t.gallery.kitchen[1]}</figcaption>
-          </figure>
-          <figure className="shot">
             <img src={PHOTOS.diningRoom.src} alt={t.gallery.diningRoom[0]} />
             <figcaption>{t.gallery.diningRoom[1]}</figcaption>
+          </figure>
+          <figure className="shot">
+            <img src={PHOTOS.garden.src} alt={t.gallery.garden[0]} />
+            <figcaption>{t.gallery.garden[1]}</figcaption>
+          </figure>
+          <figure className="shot">
+            <img src={PHOTOS.terraceView.src} alt={t.gallery.terraceView[0]} />
+            <figcaption>{t.gallery.terraceView[1]}</figcaption>
           </figure>
           <figure className="shot wide water">
             <img src={PHOTOS.water.src} alt={t.gallery.water[0]} />

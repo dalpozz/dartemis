@@ -49,9 +49,9 @@ export const copy = {
     galleryTitle: "Light rooms, and the color of the water.",
     gallery: {
       livingRoom: ["Living room render with a fireplace and pale sofas", "Living room render"],
-      bedroom: ["Quiet bedroom with linen bedding and morning light", "One of the six rooms"],
-      kitchen: ["A simple kitchen with a wooden table", "Kitchen for long lunches"],
       diningRoom: ["Dining room render with a breakfast buffet and tables", "Dining room render"],
+      garden: ["Villa garden with a central pine tree and stone paths", "The garden"],
+      terraceView: ["Sea view over the rooftops from the terrace", "The view from the terrace"],
       water: ["Calm sea under a pale sky", "West light on the water"],
       coast: ["Shallow clear water over a sandy bottom", "The coast south of Siracusa"],
     },
@@ -152,9 +152,9 @@ export const copy = {
     galleryTitle: "Interni luminosi e il colore del mare.",
     gallery: {
       livingRoom: ["Render del soggiorno con camino e divani chiari", "Render del soggiorno"],
-      bedroom: ["Camera tranquilla, con biancheria in lino e luce del mattino", "Una delle sei camere"],
-      kitchen: ["Cucina semplice con un tavolo in legno", "La cucina per pranzi senza fretta"],
       diningRoom: ["Render della sala da pranzo con buffet e tavoli", "Render della sala da pranzo"],
+      garden: ["Giardino della villa con un pino al centro e vialetti in pietra", "Il giardino"],
+      terraceView: ["Vista sul mare e sui tetti dalla terrazza", "La vista dalla terrazza"],
       water: ["Mare calmo sotto un cielo chiaro", "La luce del pomeriggio sul mare"],
       coast: ["Acqua limpida e bassa sopra il fondale sabbioso", "La costa a sud di Siracusa"],
     },
