@@ -1,4 +1,4 @@
-export const HOST_EMAIL = "stay@dartemis.example";
+export const HOST_EMAIL = "villa.dartemis@gmail.com";
 
 export const HOUSE = {
   name: "Dartemis",

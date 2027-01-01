@@ -91,6 +91,11 @@ export default function App() {
               sand, which is why people come back with children.
             </p>
             <p>
+              Before its renovation, the villa was known as Villa Vega. Its garden, framed by
+              traditional dry-stone walls, and its barbecue area make room for slow evenings
+              outside; the verandas bring the sea air into the day.
+            </p>
+            <p>
               The villa is reserved for one group at a time. Children are welcome. Ask first if you
               want to bring a dog. We do not take parties, and smoking stays outside.
             </p>
@@ -176,6 +181,7 @@ export default function App() {
             <li>Kitchen, washer, and linens</li>
             <li>Air conditioning and wifi</li>
             <li>Parking at the villa</li>
+            <li>Garden, verandas, and barbecue area</li>
             <li>Fontane Bianche beach, in town</li>
           </ul>
         </section>
