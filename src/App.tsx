@@ -4,15 +4,37 @@ import { copy, type Language } from "./i18n";
 import { HOUSE, PHOTOS, SEASONS } from "./stay";
 
 const SECTION_HREFS = ["#house", "#nearby", "#gallery", "#stay", "#inquire"];
+const LANGUAGE_PREFERENCE_KEY = "villa-dartemis-language-choice";
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
-    const saved = window.localStorage.getItem("villa-dartemis-language");
+    const saved = window.localStorage.getItem(LANGUAGE_PREFERENCE_KEY);
     return saved === "it" ? "it" : "en";
   });
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const t = copy[language];
+
+  useEffect(() => {
+    if (window.localStorage.getItem(LANGUAGE_PREFERENCE_KEY)) return;
+
+    const controller = new AbortController();
+    fetch("https://ipwho.is/?fields=success,country_code", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Country lookup failed");
+        return response.json() as Promise<{ success?: boolean; country_code?: string }>;
+      })
+      .then((location) => {
+        if (!location.success || !location.country_code) return;
+        if (window.localStorage.getItem(LANGUAGE_PREFERENCE_KEY)) return;
+        setLanguage(location.country_code.toUpperCase() === "IT" ? "it" : "en");
+      })
+      .catch(() => {
+        // Keep the English fallback if the location lookup is unavailable.
+      });
+
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -29,13 +51,13 @@ export default function App() {
   }, [open]);
 
   useEffect(() => {
-    window.localStorage.setItem("villa-dartemis-language", language);
     document.documentElement.lang = language;
     document.title = t.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.description);
   }, [language, t.description, t.title]);
 
   function changeLanguage(next: Language) {
+    window.localStorage.setItem(LANGUAGE_PREFERENCE_KEY, next);
     setLanguage(next);
     setOpen(false);
   }
